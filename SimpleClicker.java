@@ -2,9 +2,9 @@ import java.awt.*;
 import javax.swing.*;
 import java.awt.event.*;
 
-public class SimpleClicker extends JPanel implements MouseListener {
-    private int xClick = -11;
-	private int yClick = -12;
+public class SimpleClicker extends JPanel implements MouseListener, MouseMotionListener {
+    private int xClick = -9999;
+	private int yClick = -9999;
     public SimpleClicker () {
         JFrame myFrame = new JFrame();      
         myFrame.setSize (300, 300);
@@ -12,12 +12,27 @@ public class SimpleClicker extends JPanel implements MouseListener {
         myFrame.setVisible (true);
                 
         addMouseListener (this);
+		addMouseMotionListener(this);
     }
     
+	public void mouseDragged(MouseEvent event){
+		this.xClick = event.getX();
+		this.yClick = event.getY();
+		repaint();
+	}
+	public void mouseMoved(MouseEvent event){
+		//this.xClick = event.getX();
+		//this.yClick = event.getY();
+		//repaint();
+	}
 
 	public void paintComponent(Graphics g){
-		if(xClick != -11 && yClick != -12)
-			g.drawOval(xClick-50, yClick-50, 100, 100);
+		Graphics2D g2d = (Graphics2D) g;
+		g2d.setStroke(new BasicStroke(10.0f));
+		if(xClick != -9999 && yClick != -9999){
+			g.setColor(Color.red);
+		}
+		g.drawOval(xClick, yClick, 100, 100); 
 	}
 
     public void mouseClicked (MouseEvent event) {
