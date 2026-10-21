@@ -46,6 +46,17 @@ public class TrafficLight extends JPanel implements MouseListener, MouseMotionLi
         g.fillOval( 100, 600, 200, 200);
         }
 
+        // if(counter == 0){
+        // g.setColor(Color.red);
+        // g.fillOval( 100, 100, 200, 200);
+        // } else if (counter ==1){
+        // g.setColor(Color.yellow);
+        // g.fillOval( 100, 350, 200, 200);
+        // } else if(counter == 2){
+        // g.setColor(Color.green);
+        // g.fillOval( 100, 600, 200, 200);
+        // }
+
       
 	}
 
@@ -55,6 +66,12 @@ public class TrafficLight extends JPanel implements MouseListener, MouseMotionLi
         System.out.println(counter);
 		
 		repaint();
+
+        // counter++;
+        // if(counter > 2){
+        //     counter = 0;
+        // }
+        // repaint();
 	}
 	
 	public void mouseReleased (MouseEvent event) {
