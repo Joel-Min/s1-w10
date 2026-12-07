@@ -8,9 +8,9 @@ public class TrafficLight extends JPanel implements MouseListener, MouseMotionLi
     private int counter = 0;
     public TrafficLight() {
         JFrame myFrame = new JFrame();      
-        myFrame.setSize (400, 1000);
+        myFrame.setSize (2000, 2000);
         myFrame.add (this);
-        myFrame.setVisible (true);
+        myFrame.setVisible (true); //calls paintcompeontnt
                 
         addMouseListener (this);
 	
@@ -19,7 +19,7 @@ public class TrafficLight extends JPanel implements MouseListener, MouseMotionLi
 	public void mouseDragged(MouseEvent event){
 		this.xClick = event.getX();
 		this.yClick = event.getY();
-		repaint();
+		repaint();// call paint compoenent.
 	}
 	public void mouseMoved(MouseEvent event){
 		//this.xClick = event.getX();
@@ -31,19 +31,23 @@ public class TrafficLight extends JPanel implements MouseListener, MouseMotionLi
 		Graphics2D g2d = (Graphics2D) g;
 		g2d.setStroke(new BasicStroke(10.0f));
 		
-        g.drawOval( 100, 100, 200, 200);
-        g.drawOval( 100, 350, 200, 200);
-        g.drawOval( 100, 600, 200, 200);
+        g.drawRect( 1600, 350, 200, 100);
+        g.drawRect( 1600, 600, 200, 100);
+        g.drawRect( 100, 350, 200, 100);
+        g.drawRect( 100, 600, 200, 100);
+        g.drawString("hello", 200, 200);
+        
 
         if(counter% 3 == 0){
         g.setColor(Color.red);
-        g.fillOval( 100, 100, 200, 200);
+        g.fillRect( 500, 470, 200, 100);
         } else if (counter% 3 ==1){
         g.setColor(Color.yellow);
-        g.fillOval( 100, 350, 200, 200);
+        g.fillRect( 1100, 470, 200, 100);
         } else if(counter% 3 == 2){
         g.setColor(Color.green);
-        g.fillOval( 100, 600, 200, 200);
+        g.fillRect( 850, 200, 200, 100);
+    
         }
 
         // if(counter == 0){
