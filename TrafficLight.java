@@ -30,12 +30,34 @@ public class TrafficLight extends JPanel implements MouseListener, MouseMotionLi
 	public void paintComponent(Graphics g){
 		Graphics2D g2d = (Graphics2D) g;
 		g2d.setStroke(new BasicStroke(10.0f));
-		
-        g.drawRect( 1600, 350, 200, 100);
+		g.drawRect( 1600, 350, 200, 100);
+        
         g.drawRect( 1600, 600, 200, 100);
+        
         g.drawRect( 100, 350, 200, 100);
+        
         g.drawRect( 100, 600, 200, 100);
-        g.drawString("hello", 200, 200);
+        
+            
+        g.setColor(Color.red);
+                //g.fillRect( 500, 470, 200, 100);
+        g.drawRect( 500, 470, 200, 100);
+        
+        g.drawLine(300,400, 400,400);
+        g.drawLine(300,650, 400,650);
+        g.drawLine(400,400, 400,650);
+        g.drawLine(400,525, 500,525);
+        g.setColor(Color.yellow);
+        g.drawLine(1600,400, 1500,400);
+        g.drawLine(1600,650, 1500,650);
+        g.drawLine(1500,400, 1600,650);
+        g.drawLine(400,525, 500,525);
+                //g.fillRect( 1100, 470, 200, 100);
+        g.drawRect( 1100, 470, 200, 100);
+        
+        g.setColor(Color.green);
+                //g.fillRect( 850, 200, 200, 100);
+        g.drawRect( 850, 200, 200, 100);
         
 
         if(counter% 3 == 0){
